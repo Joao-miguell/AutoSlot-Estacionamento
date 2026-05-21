@@ -96,10 +96,7 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
             <span>Olá, {usuario?.nome ?? 'usuário'} — bem-vindo ao painel</span>
           </div>
           <div className="header-right">
-            <input
-              className="search"
-              placeholder="Buscar por placa ou cliente…"
-            />
+        
             <button
               className="btn btn-ghost"
               onClick={alternarTema}

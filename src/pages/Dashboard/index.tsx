@@ -124,6 +124,7 @@ export default function Dashboard() {
 
   return (
     <>
+
       <div className="dashboard-toolbar">
         <input value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar por placa, cliente ou vaga" />
       </div>
@@ -142,6 +143,10 @@ export default function Dashboard() {
         </div>
         <span>Dashboard com reservas, check-in e check-out</span>
       </div>
+      
+
+  <input value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar por placa, cliente ou vaga" />
+
 
       <div className="lot-grid">
         {vagasFiltradas.map(vaga => {

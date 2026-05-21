@@ -6,20 +6,21 @@ import { dataHora, duracao, moeda } from '../../utils';
 export default function Relatorios() {
   const { usuario } = useAuth();
   const { historico, metricas } = useParking();
-  const [filtroData, setFiltroData] = useState('');
-  const [filtroCliente, setFiltroCliente] = useState('');
-  const [filtroPlaca, setFiltroPlaca] = useState('');
+  const [busca, setBusca] = useState('');
   const isAdmin = usuario?.perfil === 'ADMIN';
 
   const itens = useMemo(() => {
+    const termo = busca.trim().toLowerCase();
     return historico.filter(item => {
       if (!isAdmin && item.operador !== usuario?.nome) return false;
-      const dataOK = !filtroData || item.data.slice(0, 10) === filtroData;
-      const clienteOK = !filtroCliente || item.cliente.toLowerCase().includes(filtroCliente.toLowerCase());
-      const placaOK = !filtroPlaca || item.placa.toLowerCase().includes(filtroPlaca.toLowerCase());
-      return dataOK && clienteOK && placaOK;
+      if (!termo) return true;
+      return (
+        item.placa.toLowerCase().includes(termo) ||
+        item.cliente.toLowerCase().includes(termo) ||
+        item.data.toLowerCase().includes(termo)
+      );
     });
-  }, [filtroCliente, filtroData, filtroPlaca, historico, isAdmin, usuario?.nome]);
+  }, [busca, historico, isAdmin, usuario?.nome]);
 
   const faturamentoFiltrado = itens.reduce((total, item) => total + item.valor, 0);
 
@@ -33,10 +34,7 @@ export default function Relatorios() {
       </div>
 
       <div className="filters">
-        <input value={filtroPlaca} onChange={e => setFiltroPlaca(e.target.value)} placeholder="Filtrar por placa" />
-        <input value={filtroCliente} onChange={e => setFiltroCliente(e.target.value)} placeholder="Filtrar por cliente" />
-        <input value={filtroData} onChange={e => setFiltroData(e.target.value)} type="date" />
-        <button className="btn btn-ghost" onClick={() => undefined}>Aplicar</button>
+        <input value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar por placa, cliente ou data" />
       </div>
 
       <div className="summary-grid">
