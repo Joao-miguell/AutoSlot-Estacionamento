@@ -3,8 +3,13 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../auth/ThemeContext';
 import {
+<<<<<<< HEAD
   FileText, Settings, LogOut, Sun, Moon,
   Map, LogIn, LogOut as LogOutIcon, BookOpen, ShieldCheck, PlusCircle,
+=======
+  LayoutDashboard, FileText, Settings, LogOut, Sun, Moon,
+  Map, CalendarCheck, LogIn, LogOut as LogOutIcon, BookOpen, ShieldCheck, PlusCircle,
+>>>>>>> 5918f3b6fd422e045920ff30b0856efd5313090e
 } from 'lucide-react';
 import logoUrl from '../../images/Logo.png';
 
@@ -44,11 +49,24 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
         <nav className="nav">
           <div className="nav-section-label">Principal</div>
 
+<<<<<<< HEAD
           <NavLink to="/mapa" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
             <Map size={16} />
             Mapa de Vagas
           </NavLink>
 
+=======
+          <NavLink to="/dashboard" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            <LayoutDashboard size={16} />
+            Dashboard
+          </NavLink>
+
+          <NavLink to="/mapa" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            <Map size={16} />
+            Mapa de Vagas
+          </NavLink>
+
+>>>>>>> 5918f3b6fd422e045920ff30b0856efd5313090e
           <div className="nav-section-label">Operações</div>
 
           <NavLink to="/nova-reserva" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>

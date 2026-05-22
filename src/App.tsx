@@ -42,6 +42,10 @@ function App() {
               <Route path="/" element={<Navigate to="/login" replace />} />
 
               {/* Acessíveis para ADMIN e FUNCIONARIO */}
+<<<<<<< HEAD
+=======
+              <Route path="/dashboard"    element={<Protegida><Dashboard /></Protegida>} />
+>>>>>>> 5918f3b6fd422e045920ff30b0856efd5313090e
               <Route path="/mapa"         element={<Protegida><MapaVagas /></Protegida>} />
               <Route path="/reservas"     element={<Protegida><Reservas /></Protegida>} />
               <Route path="/nova-reserva" element={<Protegida><NovaReserva /></Protegida>} />
@@ -50,7 +54,11 @@ function App() {
               <Route path="/relatorios"   element={<Protegida><Relatorios /></Protegida>} />
 
               {/* Exclusivas para ADMIN */}
+<<<<<<< HEAD
               <Route path="/auditoria"     element={<SoAdmin><Auditoria /></SoAdmin>} />
+=======
+              <Route path="/auditoria"    element={<SoAdmin><Auditoria /></SoAdmin>} />
+>>>>>>> 5918f3b6fd422e045920ff30b0856efd5313090e
               <Route path="/configuracoes" element={<SoAdmin><Configuracoes /></SoAdmin>} />
 
               <Route path="*" element={<NotFound />} />
