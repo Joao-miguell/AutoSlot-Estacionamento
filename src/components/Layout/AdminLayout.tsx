@@ -2,7 +2,10 @@ import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../auth/ThemeContext';
-import { LayoutDashboard, FileText, Settings, LogOut, Sun, Moon, ParkingCircle } from 'lucide-react';
+import {
+  LayoutDashboard, FileText, Settings, LogOut, Sun, Moon,
+  Map, CalendarCheck, LogIn, LogOut as LogOutIcon, BookOpen, ShieldCheck, PlusCircle,
+} from 'lucide-react';
 import logoUrl from '../../images/Logo.png';
 
 type AdminLayoutProps = {
@@ -39,28 +42,61 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
 
         {/* Nav */}
         <nav className="nav">
-          <NavLink
-            to="/dashboard"
-            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-          >
+          <div className="nav-section-label">Principal</div>
+
+          <NavLink to="/dashboard" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
             <LayoutDashboard size={16} />
             Dashboard
           </NavLink>
-          <NavLink
-            to="/relatorios"
-            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-          >
+
+          <NavLink to="/mapa" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            <Map size={16} />
+            Mapa de Vagas
+          </NavLink>
+
+          <div className="nav-section-label">Operações</div>
+
+          <NavLink to="/nova-reserva" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            <PlusCircle size={16} />
+            Nova Reserva
+          </NavLink>
+
+          <NavLink to="/reservas" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            <BookOpen size={16} />
+            Reservas
+          </NavLink>
+
+          <NavLink to="/checkin" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            <LogIn size={16} />
+            Check-in
+          </NavLink>
+
+          <NavLink to="/checkout" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            <LogOutIcon size={16} />
+            Check-out
+          </NavLink>
+
+          <div className="nav-section-label">Relatórios</div>
+
+          <NavLink to="/relatorios" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
             <FileText size={16} />
             Relatórios
           </NavLink>
+
           {isAdmin && (
-            <NavLink
-              to="/configuracoes"
-              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-            >
-              <Settings size={16} />
-              Configurações
-            </NavLink>
+            <>
+              <NavLink to="/auditoria" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+                <ShieldCheck size={16} />
+                Auditoria
+              </NavLink>
+
+              <div className="nav-section-label">Administração</div>
+
+              <NavLink to="/configuracoes" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+                <Settings size={16} />
+                Configurações
+              </NavLink>
+            </>
           )}
         </nav>
 
@@ -96,7 +132,6 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
             <span>Olá, {usuario?.nome ?? 'usuário'} — bem-vindo ao painel</span>
           </div>
           <div className="header-right">
-        
             <button
               className="btn btn-ghost"
               onClick={alternarTema}

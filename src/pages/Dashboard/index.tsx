@@ -12,14 +12,9 @@ const statusClass: Record<ParkingSpot['status'], string> = {
 };
 
 function formatarPlaca(valor: string) {
-  const limpo = valor
-    .toUpperCase()
-    .replace(/[^A-Z0-9]/g, '')
-    .slice(0, 7);
-
+  const limpo = valor.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7);
   const letras = limpo.slice(0, 3).replace(/[^A-Z]/g, '');
   const numeros = limpo.slice(3).replace(/[^0-9]/g, '').slice(0, 4);
-
   if (letras.length <= 2) return letras;
   return numeros ? `${letras}-${numeros}` : `${letras}-`;
 }
@@ -84,33 +79,11 @@ export default function Dashboard() {
   const confirmarReserva = () => {
     const cliente = form.cliente.trim();
     const placa = form.placa.trim().toUpperCase();
-
-    if (!nomeCompletoValido(cliente)) {
-      setErroReserva('Informe nome e sobrenome do cliente. Ex.: João Silva.');
-      return;
-    }
-
-    if (!placa) {
-      setErroReserva('A placa do veículo é obrigatória.');
-      return;
-    }
-
-    if (!placaValida(placa)) {
-      setErroReserva('A placa deve seguir o formato ABC-1234.');
-      return;
-    }
-
-    if (!form.vagaId) {
-      setErroReserva('Selecione uma vaga livre.');
-      return;
-    }
-
-    reservar({
-      ...form,
-      cliente,
-      placa
-    });
-
+    if (!nomeCompletoValido(cliente)) { setErroReserva('Informe nome e sobrenome do cliente. Ex.: João Silva.'); return; }
+    if (!placa) { setErroReserva('A placa do veículo é obrigatória.'); return; }
+    if (!placaValida(placa)) { setErroReserva('A placa deve seguir o formato ABC-1234.'); return; }
+    if (!form.vagaId) { setErroReserva('Selecione uma vaga livre.'); return; }
+    reservar({ ...form, cliente, placa });
     setErroReserva('');
     setModal(null);
   };
@@ -124,11 +97,6 @@ export default function Dashboard() {
 
   return (
     <>
-
-      <div className="dashboard-toolbar">
-        <input value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar por placa, cliente ou vaga" />
-      </div>
-
       <div className="cards">
         <Metric label="Faturamento acumulado do dia" value={moeda(metricas.faturamento)} foot="Receita consolidada do turno/dia" />
         <Metric label="Vagas Livres" value={metricas.livres} foot="Disponíveis para reserva" />
@@ -138,15 +106,20 @@ export default function Dashboard() {
 
       <div className="page-title card">
         <div>
-          <h2>Mapa de Vagas</h2>
+          <h2>Visão Geral</h2>
           <p>Cards clicáveis com status, placa, horário e alerta de permanência.</p>
         </div>
-        <span>Dashboard com reservas, check-in e check-out</span>
+        <span>{metricas.ocupacao}% de ocupação</span>
       </div>
-      
 
-  <input value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar por placa, cliente ou vaga" />
-
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+        <input
+          value={busca}
+          onChange={e => setBusca(e.target.value)}
+          placeholder="Buscar por placa, cliente ou vaga..."
+          style={{ flex: 1 }}
+        />
+      </div>
 
       <div className="lot-grid">
         {vagasFiltradas.map(vaga => {
@@ -176,36 +149,20 @@ export default function Dashboard() {
       <button className="btn btn-primary fab" onClick={abrirReserva}>+ Nova Reserva</button>
 
       {modal === 'reserva' && (
-        <Modal title="Nova Reserva" subtitle="Somente vagas livres podem ser selecionadas." onClose={() => setModal(null)}>
+        <ModalComp title="Nova Reserva" subtitle="Somente vagas livres podem ser selecionadas." onClose={() => setModal(null)}>
           <div className="row row-2">
             <Field label="Nome completo do cliente *">
-              <input
-                value={form.cliente}
-                onChange={e => {
-                  setForm({ ...form, cliente: e.target.value });
-                  setErroReserva('');
-                }}
-                placeholder="Ex.: João Silva"
-              />
+              <input value={form.cliente} onChange={e => { setForm({ ...form, cliente: e.target.value }); setErroReserva(''); }} placeholder="Ex.: João Silva" />
             </Field>
             <Field label="Placa do veículo *">
-              <input
-                value={form.placa}
-                onChange={e => {
-                  const placaFormatada = formatarPlaca(e.target.value);
-                  setForm({ ...form, placa: placaFormatada });
-                  setErroReserva('');
-                }}
-                placeholder="ABC-1234"
-                maxLength={8}
-              />
+              <input value={form.placa} onChange={e => { setForm({ ...form, placa: formatarPlaca(e.target.value) }); setErroReserva(''); }} placeholder="ABC-1234" maxLength={8} />
             </Field>
             <Field label="Modelo do veículo"><input value={form.modelo} onChange={e => setForm({ ...form, modelo: e.target.value })} placeholder="Ex.: Onix" /></Field>
             <Field label="Horário de entrada"><input type="datetime-local" value={form.entrada} onChange={e => setForm({ ...form, entrada: e.target.value })} /></Field>
             <Field label="Horário previsto de saída"><input type="datetime-local" value={form.saidaPrevista} onChange={e => setForm({ ...form, saidaPrevista: e.target.value })} /></Field>
             <Field label="Seleção de vaga">
               <select value={form.vagaId} onChange={e => setForm({ ...form, vagaId: Number(e.target.value) })}>
-                {vagasLivres.map(vaga => <option key={vaga.id} value={vaga.id}>{vaga.codigo}</option>)}
+                {vagasLivres.map(vaga => <option key={vaga.id} value={vaga.id}>{vaga.codigo} — {vaga.tipo}</option>)}
               </select>
             </Field>
           </div>
@@ -214,11 +171,11 @@ export default function Dashboard() {
             <button className="btn btn-ghost" onClick={() => setModal(null)}>Cancelar</button>
             <button className="btn btn-primary" onClick={confirmarReserva}>Confirmar Reserva</button>
           </div>
-        </Modal>
+        </ModalComp>
       )}
 
       {modal === 'detalhes' && vagaSelecionada && (
-        <Modal title={`Detalhes da Vaga ${vagaSelecionada.codigo}`} subtitle={`Status atual: ${vagaSelecionada.status}`} onClose={() => setModal(null)}>
+        <ModalComp title={`Detalhes da Vaga ${vagaSelecionada.codigo}`} subtitle={`Status atual: ${vagaSelecionada.status}`} onClose={() => setModal(null)}>
           <div className="detail-list">
             <Detail label="Placa" value={vagaSelecionada.placa ?? '-'} />
             <Detail label="Modelo" value={vagaSelecionada.modelo ?? '-'} />
@@ -233,11 +190,11 @@ export default function Dashboard() {
             {vagaSelecionada.status === 'Ocupada' && <button className="btn btn-primary" onClick={() => setModal('pagamento')}>Informar Saída</button>}
             {vagaSelecionada.status === 'Expirada' && <button className="btn btn-danger" onClick={() => { cancelarReservaExpirada(vagaSelecionada.id); setModal(null); }}>Cancelar Reserva Expirada</button>}
           </div>
-        </Modal>
+        </ModalComp>
       )}
 
       {modal === 'pagamento' && vagaSelecionada && (
-        <Modal title="Finalizar Atendimento / Pagamento" subtitle="A vaga só volta a livre após confirmação do pagamento." onClose={() => setModal('detalhes')}>
+        <ModalComp title="Finalizar Atendimento / Pagamento" subtitle="A vaga só volta a livre após confirmação do pagamento." onClose={() => setModal('detalhes')}>
           <div className="detail-list">
             <Detail label="Horário de entrada" value={dataHora(vagaSelecionada.entrada)} />
             <Detail label="Horário de saída" value={dataHora(new Date().toISOString())} />
@@ -254,7 +211,7 @@ export default function Dashboard() {
             <button className="btn btn-ghost" onClick={() => setModal('detalhes')}>Voltar</button>
             <button className="btn btn-primary" onClick={confirmarPagamento}>Confirmar Pagamento e Liberar Vaga</button>
           </div>
-        </Modal>
+        </ModalComp>
       )}
     </>
   );
@@ -264,7 +221,7 @@ function Metric({ label, value, foot }: { label: string; value: React.ReactNode;
   return <article className="card metric"><span>{label}</span><strong>{value}</strong><small>{foot}</small></article>;
 }
 
-function Modal({ title, subtitle, children, onClose }: { title: string; subtitle?: string; children: React.ReactNode; onClose: () => void }) {
+function ModalComp({ title, subtitle, children, onClose }: { title: string; subtitle?: string; children: React.ReactNode; onClose: () => void }) {
   return <div className="modal-backdrop" onMouseDown={e => e.currentTarget === e.target && onClose()}><section className="modal"><div className="modal-header"><h3>{title}</h3>{subtitle && <p>{subtitle}</p>}</div><div className="modal-body">{children}</div></section></div>;
 }
 
