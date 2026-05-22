@@ -7,7 +7,7 @@ export default function AccessDenied() {
       <h1 className="error-title">403</h1>
       <h2>Acesso Restrito</h2>
       <p>Seu perfil não tem permissão para acessar esta funcionalidade.</p>
-      <Link to="/dashboard" className="btn-link">Voltar ao Início</Link>
+      <Link to="/mapa" className="btn-link">Voltar ao Início</Link>
     </div>
   );
 }

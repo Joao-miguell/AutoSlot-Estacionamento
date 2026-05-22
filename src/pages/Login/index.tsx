@@ -23,10 +23,10 @@ export default function Login() {
     setTimeout(() => {
       if (email === 'admin@estacionamento.com' && senha === 'admin123') {
         login('tk-admin', { nome: 'Carlos Admin', perfil: 'ADMIN' });
-        navigate('/dashboard');
+        navigate('/mapa');
       } else if (email === 'func@estacionamento.com' && senha === 'func123') {
         login('tk-func', { nome: 'Ana Operadora', perfil: 'FUNCIONARIO' });
-        navigate('/dashboard');
+        navigate('/mapa');
       } else {
         setErro('Usuário ou senha inválidos.');
         setLoading(false);
