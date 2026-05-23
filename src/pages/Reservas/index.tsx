@@ -115,7 +115,6 @@ export default function Reservas() {
           <h2>Reservas</h2>
           <p>Gerencie reservas ativas, edite horários e cancele quando necessário.</p>
         </div>
-        <button className="btn btn-primary" onClick={abrirNova}>+ Nova Reserva</button>
       </div>
 
       <div className="reservas-toolbar">

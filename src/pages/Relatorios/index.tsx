@@ -28,7 +28,7 @@ export default function Relatorios() {
     <section>
       <div className="page-title card">
         <div>
-          <h2>Histórico e Relatórios</h2>
+          <h2>Financeiro</h2>
           <p>{isAdmin ? 'Histórico completo com relatórios avançados e visão financeira global.' : 'Histórico simples restrito ao próprio turno do funcionário.'}</p>
         </div>
       </div>
